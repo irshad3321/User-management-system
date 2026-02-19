@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/auth-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>User Login</h1>
+      <p>Please enter your credentials</p>
+    </div>
+
+    <div class="auth-body">
+      <form id="loginForm" action="/login" method="post">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" placeholder="Enter email address">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" name="password" placeholder="Enter password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">LOGIN</button>
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="/register">Register here</a>
+    </div>
+  </div>
+
+  <% if (typeof message !== 'undefined' && typeof messageType !== 'undefined') { %>
+  <script>
+    Swal.fire({
+      icon: '<%= messageType %>',
+      title: '<%= messageType === "success" ? "Success" : "Login Failed" %>',
+      text: <%- JSON.stringify(message) %>,
+      confirmButtonColor: '<%= messageType === "success" ? "#28a745" : "#d33" %>'
+    });
+  </script>
+  <% } %>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      
+      if (!email || !password) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Validation Error',
+          text: 'Please fill in all fields',
+          confirmButtonColor: '#d33'
+        });
+        return false;
+      }
+      
+      if (!email.includes('@') || !email.includes('.')) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Invalid Email',
+          text: 'Please enter a valid email address',
+          confirmButtonColor: '#d33'
+        });
+        return false;
+      }
+    });
+  </script>
+</body>
+</html>

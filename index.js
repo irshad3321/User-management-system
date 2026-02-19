@@ -54,7 +54,7 @@ app.use('/', userSession, userRoutes);
 
 app.use('/admin', adminSession, adminRoute);
 
-
+console.log('hello');
 
 app.listen(3002, () => {
   console.log(`http://localhost:3002`);

@@ -18,6 +18,7 @@ const securePassword = async (password) => {
   }
 };
 
+
 const loginLoad = (req, res) => {
   try {
     if (req.session.admin_id) {
